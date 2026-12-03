@@ -1,6 +1,5 @@
-// Use your Supabase Project URL (without /rest/v1/) and publishable/anon key only.
 window.FARAA_CONFIG = {
-  SUPABASE_URL: "https://YOUR-PROJECT-REF.supabase.co",
-  SUPABASE_ANON_KEY: "YOUR_SUPABASE_PUBLISHABLE_OR_ANON_KEY",
+  SUPABASE_URL: "https://dzyukpiwzwrmyahynrqt.supabase.co",
+  SUPABASE_ANON_KEY: "sb_publishable_r1XSUJT4S30rRnAV_p_O8g_t55juoSY",
   WHATSAPP: "94758088399"
 };
