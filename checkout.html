@@ -1,0 +1,10 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Checkout | FARAA TOP UP</title><link rel="stylesheet" href="style.css"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script></head><body>
+<header class="site-header"><a class="brand" href="index.html">✦ FARAA <span>TOP UP</span></a><nav><a href="index.html">Store</a><a href="dashboard.html">My orders</a></nav></header><main class="narrow"><section class="panel"><p class="eyebrow">SECURE CHECKOUT</p><h1 class="small-title">PLACE YOUR <em>ORDER.</em></h1><form id="checkoutForm">
+<label>Game<select id="gameSelect" required></select></label><label>Package<select id="packageSelect" required></select></label><label>Player ID / UID<input id="playerId" required maxlength="100"></label>
+<label>Payment method<select id="paymentMethod"><option>Binance USDT (TRC20)</option><option>Bank Transfer</option></select></label>
+<div class="wallet"><b id="paymentTitle">Payment details</b><p id="paymentDetails" class="muted">Loading payment details…</p><small>Only pay using the details shown here. Verify the recipient and network before sending.</small></div>
+<label>Payment reference / Transaction ID<input id="paymentReference" maxlength="160" placeholder="Enter transfer reference or TXID"></label>
+<label>Payment receipt (JPG, PNG, WEBP or PDF)<input id="receiptFile" type="file" accept="image/jpeg,image/png,image/webp,application/pdf" required></label>
+<p class="muted">Maximum file size: 5 MB. Your order will remain Pending until the store verifies payment.</p>
+<button class="btn full">SUBMIT ORDER</button></form><p id="checkoutMsg" class="notice" aria-live="polite"></p></section></main>
+<script src="config.js"></script><script src="checkout.js"></script></body></html>

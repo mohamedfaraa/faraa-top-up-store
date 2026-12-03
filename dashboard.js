@@ -1,0 +1,7 @@
+(() => {
+ const c=window.FARAA_CONFIG||{},db=window.supabase?.createClient(c.SUPABASE_URL,c.SUPABASE_ANON_KEY),box=document.getElementById("myOrders"),who=document.getElementById("whoami");
+ if(!db){box.textContent="Supabase is not configured.";return;}
+ const esc=s=>String(s??"").replace(/[&<>"']/g,x=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[x]));
+ async function load(){const {data:{session}}=await db.auth.getSession();if(!session){location.href="login.html";return;}who.textContent=session.user.email;const {data,error}=await db.from("orders").select("id,game,package_name,player_id,amount_lkr,payment_method,status,created_at").order("created_at",{ascending:false});if(error){box.textContent=error.message;return;}box.innerHTML="";if(!data.length){box.innerHTML='<p class="muted">You have not placed an order yet.</p>';return;}data.forEach(o=>{const el=document.createElement("article");el.className="order-card";el.innerHTML=`<h3>${esc(o.game)} — ${esc(o.package_name)}</h3><p>Player ID: ${esc(o.player_id)}</p><p>Amount: LKR ${Number(o.amount_lkr).toFixed(2)} · ${esc(o.payment_method)}</p><p>Order: ${esc(o.id.slice(0,8))} · ${new Date(o.created_at).toLocaleString()}</p><span class="status ${o.status.toLowerCase()}">${esc(o.status)}</span>`;box.appendChild(el);});}
+ document.getElementById("logoutBtn").onclick=async()=>{await db.auth.signOut();location.href="index.html";};load();
+})();
